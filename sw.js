@@ -1,5 +1,5 @@
 // The page comes from the network when there is one, so updates arrive on the next open. Offline uses the last copy.
-const C = 'the-standard-shell-v8';
+const C = 'the-standard-shell-v9';
 const FILES = ['./', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png',
   'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/inter-latin-700-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
