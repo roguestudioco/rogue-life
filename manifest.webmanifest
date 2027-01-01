@@ -1,7 +1,7 @@
 {
- "name": "The Standard",
- "short_name": "The Standard",
- "description": "A simple daily check-in.",
+ "name": "Go Rogue",
+ "short_name": "Go Rogue",
+ "description": "Your rules. Every day. No excuses.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
