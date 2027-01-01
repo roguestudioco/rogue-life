@@ -4,4 +4,4 @@ A simple daily check-in for habits, goals and progress. It runs in the browser, 
 
 **Install:** open the page on your phone, tap Share, then Add to Home Screen.
 
-Fonts: Barlow and Barlow Condensed, SIL Open Font License.
+Fonts: Anton and Inter, SIL Open Font License.

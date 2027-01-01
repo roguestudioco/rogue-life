@@ -1,7 +1,7 @@
 // The page comes from the network when there is one, so updates arrive on the next open. Offline uses the last copy.
-const C = 'the-standard-shell-v1';
+const C = 'the-standard-shell-v2';
 const FILES = ['./', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png',
-  'fonts/barlow-latin-400-normal.woff2', 'fonts/barlow-latin-500-normal.woff2', 'fonts/barlow-latin-600-normal.woff2', 'fonts/barlow-condensed-latin-700-normal.woff2'];
+  'fonts/anton-latin-400-normal.woff2', 'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/inter-latin-700-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 // Other apps share this address, so only this app's old caches are removed.
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
