@@ -320,7 +320,7 @@ async function card(o){try{await document.fonts.load('100px Block');await docume
   const L=o.big.toUpperCase().split(' '),two=L.length===1?L:L.length===2?L:[L.slice(0,-1).join(' '),L.at(-1)],top=o.badge?190:430;
   if(o.badge){let y=900;const z=Math.min(...two.map(t=>fit(t,960,top)));x.fillStyle=fade(y-60,y+two.length*z*.9);two.forEach(t=>{x.font=`${z}px Block`;y+=0;x.fillText(t,W/2,y);y+=z*.86});o.y=y-z*.86+78}
   else{const z=Math.min(...two.map(t=>fit(t,980,top)));let y=320+z*.5;x.fillStyle='#000';two.forEach(t=>{x.font=`${z}px Block`;x.fillText(t,W/2,y);y+=z*.86});o.y=y-z*.86+110}
-  x.fillStyle=ink;x.font='600 40px Inter';const words=o.line.split(' ');let ln='',y=o.y;words.forEach(w=>{if(x.measureText(ln+w).width>860){x.fillText(ln.trim(),W/2,y);ln='';y+=54}ln+=w+' '});x.fillText(ln.trim(),W/2,y)}
+  x.fillStyle=ink;let fz=40;do x.font=`600 ${fz}px Inter`;while(x.measureText(o.line).width>980&&--fz>30);const words=o.line.split(' ');let ln='',y=o.y;words.forEach(w=>{if(x.measureText(ln+w).width>1000){x.fillText(ln.trim(),W/2,y);ln='';y+=54}ln+=w+' '});x.fillText(ln.trim(),W/2,y)}
   if(grainImg.naturalWidth){x.fillStyle=x.createPattern(grainImg,'repeat');x.save();x.scale(1.6,1.6);x.fillRect(0,0,W,H);x.restore()}
   x.fillStyle=ink;x.font='700 38px Inter';x.fillText('Rogue Design Studio',W/2,1262);x.font='600 34px Inter';x.globalAlpha=inv?1:.8;x.fillText(TAG+'   #GoRogue',W/2,1310);x.globalAlpha=1;return c}
 const getDl=()=>null;
