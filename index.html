@@ -461,6 +461,7 @@ function draw(){
     t.setAttribute('viewBox',`0 0 ${W} 230`);t.innerHTML=`<defs><linearGradient id="og" gradientUnits="userSpaceOnUse" x1="0" x2="${W}" y1="0" y2="0"><stop stop-color="#ff8a00"/><stop offset=".34" stop-color="#ff4400"/><stop offset=".67" stop-color="#ff1400"/><stop offset="1" stop-color="#e00000"/></linearGradient></defs>`+(G?`<line x1="0" x2="${W}" y1="${Y(G)}" y2="${Y(G)}" stroke="var(--soft)" stroke-dasharray="3 6"/>`+tx(0,Y(G)-7,'Goal '+nf(G),'start'):'')+`<polyline points="${E.map(e=>X(e)+','+Y(e.w)).join(' ')}" fill="none" stroke="url(#og)" stroke-width="5"/><circle cx="${X(L)}" cy="${Y(L.w)}" r="8" fill="#e00000"/>`+tx(0,222,d(E[0].d),'start')+tx(W,222,d(L.d),'end')}
 }
 function render(){
+  $('#main').classList.remove('nav','up');$('#title').classList.remove('ti','st');
   const a=document.activeElement?.dataset?.k,v=view(),d=cur(),n=ready&&cfg().name;
   const tv=v==='today',N=diff(ready&&cfg().start||d,d)+1,ds=ready&&score(d);
   $('#date').textContent=tv&&d===today()?`Hello${n?' '+n:''}, happy ${DAYS[dow(d)]}!`:tv?fmt(d):'';
