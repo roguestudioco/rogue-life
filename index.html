@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Go Rogue</title>
-<meta name="description" content="Your rules. Every day. No excuses.">
+<title>Rogue Life</title>
+<meta name="description" content="Average is a habit. Break it.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="apple-touch-icon" id="ti" href="icons/icon-180.png">
+<script>(q=>{const f=()=>{document.getElementById('ti').href='icons/icon'+(q.matches?'':'-light')+'-180.png'};f();q.addEventListener('change',f)})(matchMedia('(prefers-color-scheme:dark)'))</script>
 <link rel="icon" href="icons/icon-192.png">
-<meta name="apple-mobile-web-app-title" content="Go Rogue">
+<meta name="apple-mobile-web-app-title" content="Rogue Life">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#000000">
 <style>@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}</style>
@@ -109,7 +110,7 @@ main h2{margin:34px 0 12px}
 </style>
 <main class="wrap" id="main"></main>
 <p class="wrap" id="sync" role="status"></p>
-<div id="sheet" role="dialog" aria-label="Connect Apple Health" hidden><div><h2>Share with Go Rogue?</h2><p id="snote" class="dim"></p><ul><li>Workouts</li><li>Steps</li><li>Weight</li></ul><button class="go full" data-a="allow">Allow</button><button class="lk" style="width:100%;margin-top:6px" data-a="noconn">Not now</button></div></div>
+<div id="sheet" role="dialog" aria-label="Connect Apple Health" hidden><div><h2>Share with Rogue Life?</h2><p id="snote" class="dim"></p><ul><li>Workouts</li><li>Steps</li><li>Weight</li></ul><button class="go full" data-a="allow">Allow</button><button class="lk" style="width:100%;margin-top:6px" data-a="noconn">Not now</button></div></div>
 <div id="bs" role="dialog" aria-label="Share" hidden><div id="bsin"></div></div>
 <div id="toast" role="status" hidden></div>
 <nav class="tabs" aria-label="Sections"><div>
@@ -237,7 +238,7 @@ const fresh=()=>ready&&!Object.keys(mem).length,inTab=()=>APP&&!DEMO&&!(navigato
 const fixSrc=(src,l)=>src.startsWith('h:')&&!l.some(h=>'h:'+h.id===src)?'':src;
 function vStart(){const st=ob.step,foot=b=>`<div class="foot"><div>${b}</div></div>`;
   if(inTab()&&!tryHere)return`<p class="lead">Add it to your phone. It takes 20 seconds.</p><ol class="how"><li>${I('M12 0l7 7h-5v9h-4V7H5zM2 10h5v3H5v8h14v-8h-2v-3h5v14H2z',32)}<span>Tap Share in Safari</span></li><li>${I('M1 1h22v22H1zM10.500 6v4.500H6v3h4.500V18h3v-4.500H18v-3h-4.500V6z',32)}<span>Tap Add to Home Screen</span></li><li>${I('M10 1h4v9h5l-7 8-7-8h5zM2 19h20v4H2z',32)}<span>Open it from the new icon</span></li></ol><button class="lk" data-a="tryit">Just try it here</button>`;
-  if(st===0)return`<p class="lead">Most people drift. Decide who you want to be, then live like it every day.</p><p style="margin:-8px 0 24px;font-weight:700">Break from average. Never from your people.</p><label>First name (optional)<input id="ob-n" data-k="ob-n" value="${esc(ob.name)}" maxlength="24" autocomplete="given-name"></label>${APP&&!DEMO?'<p style="margin-top:22px"><button class="lk" data-a="pickfile">I have a backup</button></p><input type="file" id="file" accept=".json,application/json" hidden>':''}${foot('<button class="go one" data-a="obn">Get started</button>')}`;
+  if(st===0)return`<p class="lead" style="font-weight:700;font-size:24px;line-height:1.2;margin-bottom:10px">Average is a habit.<br>Break it.</p><p style="margin:0 0 24px">Decide who you want to be, then live like it every day.</p><label>First name (optional)<input id="ob-n" data-k="ob-n" value="${esc(ob.name)}" maxlength="24" autocomplete="given-name"></label>${APP&&!DEMO?'<p style="margin-top:22px"><button class="lk" data-a="pickfile">I have a backup</button></p><input type="file" id="file" accept=".json,application/json" hidden>':''}${foot('<button class="go one" data-a="obn">Get started</button>')}`;
   if(st===1)return`<p class="lead">What will you do every day, no matter what? Pick three to six. You can change them anytime.</p>${PICK.map((h,i)=>{const on=ob.list.includes(h[0]);return`<button class="ck" style="--c:${ombre(i,PICK.length)}" data-a="obl" data-v="${h[0]}" data-k="ob${h[0]}" aria-pressed="${on}">${block({id:h[0],icon:h[3]})}<span><b>${h[1]}</b><small>${h[2]}</small></span><span class="o">${on?CHECK:''}</span></button>`}).join('')}${foot(`<button class="go sec" data-a="obb">Back</button><button class="go" data-a="obn" ${ob.list.length?'':'disabled'}>${ob.list.length?`Next, ${ob.list.length} picked`:'Pick at least one rule'}</button>`)}`;
   if(st===3)return`<p class="lead">Connect Apple Health once. Finish a workout and it gets checked off for you.</p><ol class="how">${[['gym','Workouts get checked off'],['run','Your steps show up each day'],['heart','Your weight graph stays current']].map((h,i)=>`<li><span class="ic" style="--c:${ombre(i,3)};width:52px;height:52px;border-radius:0">${I(ICON[h[0]],28)}</span><span>${h[1]}</span></li>`).join('')}</ol>${foot('<button class="go sec" data-a="obdone">Not now</button><button class="go" data-a="conn">Connect</button>')}`;
   return`<p class="lead">Now pick something worth chasing. Choose one or two goals, or skip this for now.</p>${Object.entries(CAT).map(([k,c])=>`<div style="margin-bottom:18px"><p class="fl">${c[0]}</p><div class="chips">${IDEA[k].map((t,i)=>i<4||ob.more.includes(k)?`<button data-a="obg" data-v="${k+i}" data-k="og${k+i}" aria-pressed="${ob.goals.includes(k+i)}">${t.title}</button>`:'').join('')}${ob.more.includes(k)?'':`<button style="background:none;box-shadow:inset 0 0 0 2px var(--line)" data-a="obmore" data-v="${k}" aria-label="More ${c[0].toLowerCase()} goals">+ ${IDEA[k].length-4} more</button>`}</div></div>`).join('')}${foot(`<button class="go sec" data-a="obb">Back</button><button class="go" data-a="${AUTO?'obn':'obdone'}">${AUTO?(ob.goals.length?'Next':'Skip'):ob.goals.length?'Start Day 1':'Skip and start Day 1'}</button>`)}`}
@@ -310,7 +311,7 @@ async function card(o){try{await document.fonts.load('100px Block');await docume
   const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),fade=(y0,y1)=>{const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#ff7a00');g.addColorStop(.52,'#ff2600');g.addColorStop(1,'#ec0000');return g};
   const inv=!o.badge;x.fillStyle=inv?fade(0,H):'#000';x.fillRect(0,0,W,H);const ink=inv?'#000':'#fff6e5';x.textAlign='center';
   const fit=(t,max,top)=>{let z=top;do{x.font=`${z}px Block`;z-=4}while(x.measureText(t).width>max&&z>40);return z+4};
-  x.fillStyle=ink;x.font='64px Block';x.fillText('GO ROGUE',W/2,112);
+  x.fillStyle=ink;x.font='64px Block';x.fillText('ROGUE LIFE',W/2,112);
   if(o.badge){const b=o.badge,f=famOf(b[0]),q=tier(b),p=new Path2D(SHAPE[f]),S=4.5;const at=(k,dx,dy,fn)=>{x.save();x.translate(W/2-60*S+dx*S,178+dy*S);x.scale(S*k,S*k);fn();x.restore()};
     const g=x.createLinearGradient(0,0,60,120);g.addColorStop(0,'#ff7a00');g.addColorStop(1,['#ff5a00','#ff2a00','#e80000','#c80000','#a80000'][q]);
     at(1,0,0,()=>{x.fillStyle=q>=2?'#fff6e5':g;x.fill(p)});if(q===1)at(.9,6,6.5,()=>{x.strokeStyle='#000';x.lineWidth=3;x.stroke(p)});if(q>=2)at(.9,6,6.5,()=>{x.fillStyle=q>=3?'#000':g;x.fill(p)});if(q>=3)at(.825,10.5,11,()=>{x.fillStyle=g;x.fill(p)});
@@ -322,11 +323,11 @@ async function card(o){try{await document.fonts.load('100px Block');await docume
   else{const z=Math.min(...two.map(t=>fit(t,980,top)));let y=320+z*.5;x.fillStyle='#000';two.forEach(t=>{x.font=`${z}px Block`;x.fillText(t,W/2,y);y+=z*.86});o.y=y-z*.86+110}
   x.fillStyle=ink;let fz=40;do x.font=`600 ${fz}px Inter`;while(x.measureText(o.line).width>980&&--fz>30);const words=o.line.split(' ');let ln='',y=o.y;words.forEach(w=>{if(x.measureText(ln+w).width>1000){x.fillText(ln.trim(),W/2,y);ln='';y+=54}ln+=w+' '});x.fillText(ln.trim(),W/2,y)}
   if(grainImg.naturalWidth){x.fillStyle=x.createPattern(grainImg,'repeat');x.save();x.scale(1.6,1.6);x.fillRect(0,0,W,H);x.restore()}
-  x.fillStyle=ink;x.font='700 38px Inter';x.fillText('Rogue Design Studio',W/2,1262);x.font='600 34px Inter';x.globalAlpha=inv?1:.8;x.fillText(TAG+'   #GoRogue',W/2,1310);x.globalAlpha=1;return c}
+  x.fillStyle=ink;x.font='700 38px Inter';x.fillText('Rogue Design Studio',W/2,1262);x.font='600 34px Inter';x.globalAlpha=inv?1:.8;x.fillText(TAG+'   #RogueLife',W/2,1310);x.globalAlpha=1;return c}
 const getDl=()=>null;
 async function openCard(o){const c=await card(o),url=c.toDataURL('image/png'),bin=atob(url.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
-  const file=new File([a],'go-rogue-'+o.big.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png',{type:'image/png'});let can=false;try{can=APP&&!DEMO&&!!navigator.canShare?.({files:[file]})}catch{}
-  shot={file,url,text:o.text+'\n\n'+TAG+' #GoRogue'};const dl=await getDl();shot.dl=dl;
+  const file=new File([a],'rogue-life-'+o.big.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png',{type:'image/png'});let can=false;try{can=APP&&!DEMO&&!!navigator.canShare?.({files:[file]})}catch{}
+  shot={file,url,text:o.text+'\n\nAverage is a habit. Break it.\n'+TAG+' #RogueLife'};const dl=await getDl();shot.dl=dl;
   $('#bsin').innerHTML=`<img alt="${esc(o.big)}. ${esc(o.line)}"><p>${can?'Pick Instagram, Facebook or Messages. Your caption is copied, so just paste it.':dl||APP&&!DEMO?'Save it, then post it anywhere.':'Press and hold the picture to save it.'}</p>${can?'<button class="go full" data-a="sharego">Share</button>':dl||APP&&!DEMO?'<button class="go full" data-a="saveimg">Save picture</button>':''}<button class="go sec full" data-a="caption">Copy caption</button><button class="lk" style="margin-top:8px" data-a="bsx">Close</button>`;
   $('#bsin img').src=url;$('#bs').hidden=false;$('#toast').hidden=true;$('#bsin button').focus({preventScroll:true})}
 const shareBadge=b=>openCard({badge:b,big:b[2],line:b[3],text:`${b[2]}. ${b[3]}`});
@@ -379,7 +380,7 @@ function vSetup(){
   <h2>About me</h2><div class="two">${f('First name','name','text','maxlength="24"')}${f('Next birthday','mileDate','date')}${f('Height (feet)','ft','number','inputmode="numeric"')}${f('Height (inches)','inch','number','inputmode="decimal"')}${f('Goal weight (lb)','goal','number','inputmode="decimal"')}</div>
   ${vHealth()}<h2>Weigh-in</h2><div class="two">${sel('How often','every',Object.entries(EV).map(([k,v])=>[k,v[0]]))}${sel('Day','bodyDay',DAYS.map((d,i)=>[i,d]))}</div>
   <h2>Backup</h2><p class="dim" style="margin-bottom:12px">${mem.backup?'Last backup: '+fmt(mem.backup.d,{month:'long',day:'numeric'})+'. ':''}Your log lives only on this phone. Back up once a month.</p><div class="two"><button class="go" data-a="backup">Back up</button><button class="go" style="background:var(--tile);color:var(--ink)" data-a="pickfile">Restore</button></div><input type="file" id="file" accept=".json,application/json" hidden>
-  <p class="dim" style="margin-top:34px">Go Rogue is made by <a href="https://www.roguestudio.co/" target="_blank" rel="noopener" style="color:inherit">Rogue Design Studio</a>.</p>`;
+  <p class="dim" style="margin-top:34px">Average is a habit. Break it.<br>Rogue Life is made by <a href="https://www.roguestudio.co/" target="_blank" rel="noopener" style="color:inherit">Rogue Design Studio</a>.</p>`;
 }
 const tx=(x,y,t,a='middle',c='--dim',w=400)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="var(${c})" font-size="14" font-weight="${w}">${t}</text>`;
 function draw(){
@@ -397,7 +398,7 @@ function render(){
   $('#title').className=tv?(ds&&ds.t&&ds.d===ds.t&&!fresh()?'gone':'day'+(N>99?' d3':N>9?' d2':'')):'';document.body.classList.toggle('won',!!(tv&&ds&&ds.t&&ds.d===ds.t&&!fresh()));
   const gone=!!(tv&&ds&&ds.t&&ds.d===ds.t&&!fresh());$('#title').textContent=gone?'Gone Rogue':tv?(N>0?'Day '+N:'Ready'):{goals:'Goals',progress:'Proof',body:'Proof',setup:'Settings'}[v];
   $('#gear').innerHTML=v==='setup'?I(XX):I('M1 6h11v3.500H1zM14 3.500h4v8.500h-4zM20 6h3v3.500h-3zM1 15h3v3.500H1zM6 12.500h4V21H6zM12 15h11v3.500H12z');$('#gear').setAttribute('aria-label',v==='setup'?'Close settings':'Settings');
-  const F=fresh();document.body.classList.toggle('ob',F);if(F){$('#date').textContent='';$('#title').className='';$('#title').textContent=inTab()&&!tryHere?'Install it':['Go Rogue','Your rules','Aim higher','Apple Health'][ob.step]}
+  const F=fresh();document.body.classList.toggle('ob',F);if(F){$('#date').textContent='';$('#title').className='';$('#title').textContent=inTab()&&!tryHere?'Install it':['Rogue Life','Your rules','Aim higher','Apple Health'][ob.step]}
   $('#main').innerHTML=F?vStart():ready?{today:vToday,goals:vGoals,progress:vProg,body:vBody,setup:vSetup}[v]():'<p class="dim">Loading</p>';
   document.querySelectorAll('.tabs a').forEach(e=>e.hash==='#'+(v==='body'?'progress':v)?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
   draw();if(a)[...document.querySelectorAll('[data-k]')].find(e=>e.dataset.k===a)?.focus({preventScroll:true});
@@ -440,7 +441,7 @@ const A={
   caption(){navigator.clipboard.writeText(shot.text).then(()=>toast('Caption copied'),()=>toast("Couldn't copy here."))},
   async sharego(){const q=shot;navigator.clipboard?.writeText(q.text).catch(()=>{});try{await navigator.share({files:[q.file]})}catch{}},
   async saveimg(){if(shot.dl){try{await shot.dl.save({filename:shot.file.name,data:shot.file})}catch{toast("Couldn't save. Press and hold the picture.")}return}const a=document.createElement('a');a.href=shot.url;a.download=shot.file.name;a.click()},
-  async backup(){put('backup',{d:today()});const f=new File([JSON.stringify(mem)],'go-rogue-'+today()+'.json',{type:'application/json'});
+  async backup(){put('backup',{d:today()});const f=new File([JSON.stringify(mem)],'rogue-life-'+today()+'.json',{type:'application/json'});
     try{if(navigator.canShare?.({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
     const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)},
   pickfile(){$('#file').click()},

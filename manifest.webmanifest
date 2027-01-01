@@ -1,7 +1,7 @@
 {
- "name": "Go Rogue",
- "short_name": "Go Rogue",
- "description": "Your rules. Every day. No excuses.",
+ "name": "Rogue Life",
+ "short_name": "Rogue Life",
+ "description": "Average is a habit. Break it.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

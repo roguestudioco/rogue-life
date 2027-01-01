@@ -1,4 +1,4 @@
-# Go Rogue
+# Rogue Life
 
 A simple daily check-in for habits, goals and progress. It runs in the browser, works offline, and keeps everything on your own device.
 
