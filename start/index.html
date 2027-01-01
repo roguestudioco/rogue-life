@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rogue Life. Start today.</title>
+<meta name="description" content="Pick your rules. Check them off. Every day. Free, and it stays on your phone.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rogue Life"><meta property="og:title" content="Rogue Life. Start today."><meta property="og:description" content="Pick your rules. Check them off. Every day. Free, and it stays on your phone."><meta property="og:url" content="https://roguestudioco.github.io/rogue-life/start/"><meta property="og:image" content="https://roguestudioco.github.io/rogue-life/start/card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rogue Life. Average is a habit. Break it."><meta name="twitter:card" content="summary_large_image">
+<!-- same manifest and icon as the app, so adding this page to a Home Screen still installs the app -->
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/icon-180.png"><meta name="apple-mobile-web-app-title" content="Rogue Life"><link rel="icon" href="../icons/icon-192.png"><meta name="theme-color" content="#000000">
+<style>
+@font-face{font-family:Block;src:url(block.woff2) format("woff2");font-display:block}
+@font-face{font-family:Inter;font-weight:400;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2");font-display:swap}@font-face{font-family:Inter;font-weight:600;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2");font-display:swap}@font-face{font-family:Inter;font-weight:700;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{--cream:#fff6e5;--dim:#a39c8f;--tile:#181715;--omb:linear-gradient(#ff8a00,#ff3a00 52%,#e00000);--grain:url(grain.png)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;background:#000;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.45 Inter,system-ui,sans-serif;color:var(--cream);background:#000;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body::before{content:'';position:fixed;inset:0;background:var(--grain);opacity:.35;pointer-events:none;z-index:0}body>*{position:relative}
+h1,h2{font:400 1em/.88 Block,Impact,sans-serif;text-transform:uppercase}
+.w{max-width:1120px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;gap:10px;padding-top:calc(18px + env(safe-area-inset-top,0px));font:400 30px/1 Block,Impact,sans-serif;text-transform:uppercase}.top svg{height:38px;width:auto}
+h1{font-size:min(20.5vw,118px);margin:26px 0 22px}h1 span{display:block}h1 .b{background:var(--grain),var(--omb);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:min(15vw,84px);margin-bottom:18px}
+p{max-width:34em;text-wrap:pretty}.lead{font-size:20px;font-weight:600}
+.vid{position:relative;width:100%;max-width:400px;margin:28px auto 0;aspect-ratio:9/16;background:var(--tile)}.vid video{display:block;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:#000;font:700 17px Inter}
+.play span{display:grid;place-items:center;width:104px;height:104px;background:var(--grain),var(--omb);transition:transform .2s cubic-bezier(.2,1.6,.4,1)}.play:hover span,.play:active span{transform:scale(1.08)}.play svg{width:46px;margin-left:6px}.play b{position:absolute;left:0;bottom:0;background:var(--cream);padding:9px 14px}
+.play[hidden]{display:none}
+.go{display:grid;place-items:center;text-align:center;min-height:62px;padding:0 28px;font-weight:700;font-size:20px;color:#000;background:var(--grain),linear-gradient(90deg,#ff8a00,#ff3a00 55%,#ee1000);text-decoration:none;border:0;transition:transform .12s}.go:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+section{padding-top:84px}
+.shots{display:grid;gap:44px;margin-top:34px}.shot h3{font:400 34px/.95 Block,Impact,sans-serif;text-transform:uppercase;margin:20px 0 8px}.shot p{color:var(--dim)}.shot img{display:block;width:min(74vw,290px);height:auto;border:7px solid #2d2b27;border-radius:44px}
+.how{background:#f3e9d5;color:#14110e;margin-top:84px;padding-block:64px}.how .play b{background:#14110e;color:var(--cream)}.how :focus-visible{outline-color:#14110e}
+.tabs{display:flex;margin:22px 0 0;background:#e4d8c0;padding:4px;max-width:340px}.tabs button{flex:1;min-height:46px;border:0;background:none;font:700 16px Inter;color:#14110e;cursor:pointer}.tabs [aria-pressed=true]{background:#14110e;color:var(--cream)}
+ol{list-style:none;padding:0;margin-top:14px;counter-reset:n;max-width:460px}ol[hidden]{display:none}li{counter-increment:n;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #cdbf9f;font-weight:600}li::before{content:counter(n);font:400 44px/1 Block,Impact,sans-serif;color:#d92600}li small{display:block;font-weight:400;font-size:16px;color:#5c5346}
+.priv h2{max-width:9em}
+.end{padding-bottom:30px}.end .go{max-width:420px;margin-top:26px}
+footer{margin-top:70px;padding-block:26px;border-top:1px solid #2d2b27;color:var(--dim);font-size:16px}footer a{color:var(--cream)}footer p+p{margin-top:6px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#000;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid #2d2b27}
+.iab{background:var(--cream);color:#000;padding:14px 20px;font-weight:600}.iab a{color:#000}.iab[hidden]{display:none}
+.qr{display:none}
+@media (min-width:860px){.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;min-height:min(860px,92vh)}.hero .vid{margin:0;justify-self:end}h1{font-size:min(10.4vw,132px)}
+.shots{grid-template-columns:repeat(3,1fr)}.shot img{width:100%;max-width:290px}.how .w{display:grid;grid-template-columns:1fr 380px;gap:70px;align-items:center}.how .vid{margin:0}
+.bar{display:none}body{padding-bottom:0}.hero .go{display:inline-grid;margin-top:28px}.qr{display:flex;gap:18px;align-items:center;margin-top:30px;color:var(--dim);font-size:16px}.qr i{display:block;background:var(--cream);padding:10px;width:124px;flex:none}.qr img{display:block;width:100%}.qr p{max-width:15em}}
+@media (max-width:859px){.hero .go{display:none}.hero{display:flex;flex-direction:column}.hero>div:first-child{display:contents}.hero .lead{order:3;margin-top:24px}.hero .vid{margin-top:0}h1{margin:18px 0 20px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<div class="iab" id="iab" hidden>You're inside another app's browser, which can't install Rogue Life. <a id="iabl" href="#">Open this page in Safari</a></div>
+<div class="w"><div class="top"><svg viewBox="284 224 512 632" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2=".75" y2="0"><stop stop-color="#ff9a00"/><stop offset=".34" stop-color="#ff5a00"/><stop offset=".6" stop-color="#ff1e00"/><stop offset="1" stop-color="#c00000"/></linearGradient></defs><path fill="url(#g)" d="M367.13 464.59L479.01 576.47 284.55 855.8 712.87 615.41 600.99 503.53 795.45 224.2Z"/></svg>Rogue Life</div></div>
+<main>
+<div class="w hero"><div><h1><span>Average</span><span>is a habit.</span><span class="b">Break it.</span></h1><p class="lead">A daily check-in for the person you keep saying you'll be. Pick a few rules, keep them, and watch the days stack up.</p><a class="go" href="../">Get Rogue Life, free</a><div class="qr"><i><img src="qr.svg" alt="QR code for this page"></i><p>On a computer? Point your phone's camera here.</p></div></div>
+<div class="vid"><video id="v1" src="launch.mp4" poster="launch.jpg" preload="none" playsinline></video><button class="play" data-v="v1" aria-label="Play the Rogue Life video, 1 minute 12 seconds"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 1l19 11L4 23z"/></svg></span><b>Watch with sound. 1:12</b></button></div></div>
+<section class="w"><h2>What you do</h2><div class="shots">
+<div class="shot"><img src="rules.jpg" width="560" height="1212" loading="lazy" alt="Choosing daily rules in the app: work out, read, pray, eat clean"><h3>Pick your rules</h3><p>Three to six things you'll do every day. Work out. Read. Pray. Your call.</p></div>
+<div class="shot"><img src="day.jpg" width="560" height="1212" loading="lazy" alt="The daily checklist, with rules being checked off on day 42"><h3>Check them off</h3><p>It takes a minute. Miss a day? It happens. Don't miss two.</p></div>
+<div class="shot"><img src="award.jpg" width="560" height="1212" loading="lazy" alt="Earning the First Rep award in the app"><h3>Earn it</h3><p>Streaks, goals and badges. Send the good ones to your people.</p></div></div></section>
+<section class="how" id="how"><div class="w"><div><h2>Put it on your phone</h2><p>No app store. No sign-up. About 20 seconds.</p><div class="tabs" role="group" aria-label="Your phone"><button data-p="i" aria-pressed="true">iPhone</button><button data-p="a" aria-pressed="false">Android</button></div>
+<ol id="si"><li><span>Tap Get Rogue Life</span></li><li><span>In Safari, tap Share<small>Don't see it? Tap the three dots first.</small></span></li><li><span>Tap Add to Home Screen, then Add</span></li><li><span>Open it from the new icon</span></li></ol>
+<ol id="sa" hidden><li><span>Tap Get Rogue Life</span></li><li><span>In Chrome, tap the three dots</span></li><li><span>Tap Add to Home screen</span></li><li><span>Open it from the new icon</span></li></ol></div>
+<div class="vid"><video id="v2" src="tutorial.mp4" poster="tutorial.jpg" preload="none" playsinline></video><button class="play" data-v="v2" aria-label="Play the how-to video, 42 seconds"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 1l19 11L4 23z"/></svg></span><b>Show me how. 0:42</b></button></div></div></section>
+<section class="w priv"><h2>Your stuff stays yours</h2><p>Everything you log is saved on your phone. There's no account, and nobody else can see it. Not even us.</p></section>
+<section class="w end"><h2>What are you waiting for? Monday?</h2><a class="go" href="../">Start today</a></section>
+</main>
+<footer><div class="w"><p>Made by <a href="https://www.roguestudio.co/">Rogue Design Studio</a></p><p>Follow along on <a href="https://instagram.com/roguestudio.co">Instagram</a></p></div></footer>
+<div class="bar"><a class="go" href="../">Get Rogue Life, free</a></div>
+<script>
+const $=q=>document.querySelector(q),A=/Android/.test(navigator.userAgent),all=[...document.querySelectorAll('video')];
+document.querySelectorAll('.play').forEach(b=>{const v=$('#'+b.dataset.v);b.onclick=()=>{all.forEach(o=>o!==v&&o.pause());v.controls=true;b.hidden=true;v.play().catch(()=>{b.hidden=false;v.controls=false});v.focus({preventScroll:true})};v.onended=()=>{v.controls=false;v.load();b.hidden=false}});
+const pick=p=>{$('#si').hidden=p!=='i';$('#sa').hidden=p!=='a';document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p))};document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>pick(b.dataset.p));if(A)pick('a');
+// Instagram, Facebook and friends open links in their own browser, where nothing can be installed
+if(/FBAN|FBAV|Instagram|TikTok|musical_ly|Snapchat|LinkedInApp/.test(navigator.userAgent)){const u=location.href;$('#iabl').href=A?'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end':'x-safari-'+u;if(A)$('#iabl').textContent='Open this page in Chrome';$('#iab').hidden=false}
+</script></body></html>
